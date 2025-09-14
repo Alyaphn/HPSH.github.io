@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>和平國中晚間自習教室報名</title>
+  <style>
+         input[type="text"],
+		 input[type="number"],
+		 input[type="tel"],
+  
+.weekday-checkbox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.weekday-checkbox div {
+  display: flex;
+  align-items: center;
+}
+
+.weekday-checkbox input[type="checkbox"] {
+  margin-right: 6px;
+  width: 20px;
+  height: 20px;
+}
+
+    body {
+      font-family: sans-serif;
+      padding: 1rem;
+      max-width: 600px;
+      margin: auto;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 95%;
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin-top: 0.3rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.7rem;
+      font-size: 1.1rem;
+      width: 100%;
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <center><h1>螢橋國中家長會晚間自習教室報名表</h1></center>
+  <hr>
+  <h2>說明：</h2>
+ <ol>
+  <h3>
+  	  <li type="1">晚自習日期：<font color="SlateBlue">2025/9/15～2026/1/09 每週一至五。</font></li>
+  	  <li type="1">晚自習時間：4:55 pm ~ 9:00 pm。</li>
+      <li type="1">晚自習地點：四樓自習教室。</li>
+      <li type="1"><font color="red">關閉時間：</font>例假日、國定假日、畢業旅行、定期評量、校慶前一日與補假等。</li>
+      <li type="1">家長執勤：每位家長必須輪值自習執勤並<font color="red">加入<a href="https://line.me/ti/g/JzgANvTKGa">自習LINE群組</a>。</font></li>
+      <li type="1">輪值登記：<u>送出報名後</u>，請點選<font color="blue">「家長值班登記表」</font>連結，填寫執勤日期，先選先排，其餘輪值由家長會統籌調整。</li>
+      <li type="1">安全責任：執勤人員負責學生作息、管制及學生安全、秩序、與整潔維護。</li>
+  </h3>
+  </ol>
+  <font color="blue" size="5">注意事項:</font>
+  <ul>
+  <li type="1"><u><b><font size="4" color="red">所有參加學生無須負擔任何費用。</font></b></u></li>
+  <li type="1"><font size="4" color="green">晚自習輪值家長的晚餐請自行處理。</font></li>
+  <li type="1">請假請提前至LINE群組(請假系統)填寫請假表單。</li>
+  <li type="1"><font color="red">休假日前一日</font>便當廚餘需攜回處理，請勿丟棄在教室或是學校。</li>
+  </ul>
+  <hr>
+  <h2>請填寫學生基本資料：</h2>
+  <form action="submit_evening.php" method="POST">
+  
+    <div class="form-group">
+  <form action="submit.php" method="post">
+    <label>班級：
+      <select class="form-control" id="class" name="class" required>
+        <option value="">請選擇</option>
+        <option value="901">901</option>
+        <option value="902">902</option>
+        <option value="903">903</option>
+        <option value="904">904</option>
+        <option value="905">905</option>
+      </select>
+    </label>
+          </div>
+
+    <label>座號：<input type="number" name="seat_number" required></label>
+
+    <label>學生姓名：<input type="text" name="student_name" required></label>
+
+    <label>家長姓名：<input type="text" name="parent_name" required></label>
+
+    <label>家長電話：<input type="tel" name="parent_phone" required></label>
+
+    <label>家長 Line ID：(<font color="red">暑期</font>已加入群組者請填“已加入”)<input type="text" name="parent_line_id" required></label>
+<hr>
+     <font size="4">選擇每週自習日（可複選）：</font>
+	<div class="weekday-checkbox">
+    	<label><input type="checkbox" name="study_days[]" value="一">星期一</label>
+    	<label><input type="checkbox" name="study_days[]" value="二">星期二</label>
+  	    <label><input type="checkbox" name="study_days[]" value="三">星期三</label>
+ 	    <label><input type="checkbox" name="study_days[]" value="四">星期四</label>
+ 	    <label><input type="checkbox" name="study_days[]" value="五"> 星期五</label>
+	</div>
+<hr>
+    <font size="4">其他：</font>
+    <label>無訂購便當者仍需均攤執勤教師便當費用，感謝支持！</label>
+    <label><font color="red"><b>自習是否需要訂購便當：</b>
+    <br>(預設值:是；否為自行處理!)</font>
+ 
+      <select name="lunch">
+        <option value="1">是</option>
+        <option value="0">否</option>
+      </select>
+    </label>
+
+    <label>是否需要停車：
+      <select name="parking" id="parking" onchange="togglePlate()">
+        <option value="0">否</option>
+        <option value="1">是</option>
+      </select>
+    </label>
+
+    <div id="plateInput" class="hidden">
+      <label>車牌號碼：<input type="text" name="license_plate"></label>
+    </div>
+
+    <button type="submit">送出報名</button>
+  </form>
+
+  <script>
+    function togglePlate() {
+      const parking = document.getElementById('parking').value;
+      const plateInput = document.getElementById('plateInput');
+      if (parking === '1') {
+        plateInput.classList.remove('hidden');
+      } else {
+        plateInput.classList.add('hidden');
+        plateInput.querySelector('input').value = '';
+      }
+    }
+  </script>
+</body>
+</html>
